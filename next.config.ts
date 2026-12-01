@@ -28,7 +28,7 @@ const csp = [
 	`media-src 'self' ${supabaseOrigin}`.trim(),
 	"font-src 'self' data:",
 	`connect-src 'self' ${supabaseConnect}${isDev ? " ws: wss:" : ""}`.trim(),
-	"frame-src https://www.youtube-nocookie.com https://player.vimeo.com",
+	"frame-src 'self' https://www.youtube-nocookie.com https://player.vimeo.com",
 	"frame-ancestors 'none'",
 	"base-uri 'self'",
 	"form-action 'self'",
@@ -49,6 +49,16 @@ const securityHeaders = [
 	},
 	{ key: "Cross-Origin-Opener-Policy", value: "same-origin" },
 	{ key: "X-Frame-Options", value: "DENY" },
+];
+
+/** The resume PDF is embedded in an iframe on /resume, so it must allow
+ * same-origin framing. Every other response keeps the strict defaults. */
+const resumePdfHeaders = [
+	{
+		key: "Content-Security-Policy",
+		value: csp.replace("frame-ancestors 'none'", "frame-ancestors 'self'"),
+	},
+	{ key: "X-Frame-Options", value: "SAMEORIGIN" },
 ];
 
 const nextConfig: NextConfig = {
@@ -75,7 +85,10 @@ const nextConfig: NextConfig = {
 		},
 	},
 	async headers() {
-		return [{ source: "/:path*", headers: securityHeaders }];
+		return [
+			{ source: "/:path*", headers: securityHeaders },
+			{ source: "/resume.pdf", headers: resumePdfHeaders },
+		];
 	},
 };
 
