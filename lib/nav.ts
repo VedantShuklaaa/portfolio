@@ -14,6 +14,7 @@ export const navItems: NavItem[] = [
 	{ label: "Home", href: "/" },
 	{ label: "Writings", href: "/writings" },
 	{ label: "Projects", href: PROJECTS_URL, external: true },
+	{ label: "Resume", href: "/resume"},
 	...(resumeUrl
 		? [{ label: "Resume", href: resumeUrl, external: true, newTab: true, mono: true }]
 		: []),

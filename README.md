@@ -39,6 +39,7 @@ app/
   feed.xml/route.ts      RSS feed for published writings
   writings/page.tsx      published article index
   writings/[slug]/       article page, error boundary, per-article OG image
+  resume/                resume page with an embedded PDF viewer
   admin/                 Supabase Auth login and private article dashboard
   api/admin/             protected article CRUD and media upload routes
 components/
@@ -147,6 +148,7 @@ Every route verifies the Supabase session, the `ADMIN_USER_IDS` allowlist and th
 * `next.config.ts` extends CSP (`img-src`, `media-src`, `connect-src`, `frame-src`) and `images.remotePatterns` for Supabase and the two embed providers.
 * `/admin` is marked `noindex` and is excluded from the sitemap.
 * Security headers (CSP, HSTS, nosniff, referrer, permissions, COOP, XFO) are defined in `next.config.ts`.
+* `/resume.pdf` is the one exception to the framing policy: it sets `X-Frame-Options: SAMEORIGIN` and CSP `frame-ancestors 'self'` so `/resume` can embed it in an iframe. Every other route keeps `DENY` / `'none'`.
 
 ## Design
 

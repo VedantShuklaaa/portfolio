@@ -7,6 +7,7 @@ const LINKS = [
 	{ label: "Home", href: "/" },
 	{ label: "Writings", href: "/writings" },
 	{ label: "Projects", href: PROJECTS_URL, external: true },
+	{ label: "Resume", href: "/resume" },
 ];
 
 export async function Footer() {
@@ -16,14 +17,14 @@ export async function Footer() {
 	const year = new Date().getFullYear();
 
 	return (
-		<footer className="mx-auto w-full max-w-full px-5 pb-10 pt-16">
-			<div className="flex flex-col gap-4 border-t pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-				<p>
+		<footer className="mx-auto w-full max-w-full px-5 pt-15">
+			<div className="flex min-h-8 flex-col justify-center gap-2 border-t py-4 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+				<p className="leading-none">
 					© {year} {SITE_NAME}
 				</p>
 
 				<nav aria-label="Footer">
-					<ul className="flex items-center gap-4">
+					<ul className="flex items-center gap-4 leading-none">
 						{LINKS.map(({ label, href, external }) => (
 							<li key={href}>
 								{external ? (
